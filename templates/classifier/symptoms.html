@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Symptoms{% endblock %}
+
+{% block content %}
+<!-- BACK TO HOME BUTTON - ADDED AT TOP -->
+<div class="container mb-4 mt-3">
+    <a href="{% url 'home' %}" class="btn btn-light btn-lg shadow">
+        <i class="fas fa-arrow-left mr-2"></i> Back to Home
+    </a>
+</div>
+
+<div class="content-card">
+    <h1 class="text-center text-danger mb-5" style="font-size: 3.5rem; text-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000;">
+        Warning Signs of Brain Tumor
+    </h1>
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="p-4 mb-3 border-start border-danger border-5 bg-dark rounded" style="box-shadow: 0 0 15px rgba(255,0,0,0.3);">
+                <strong style="font-size: 1.3rem;">Persistent Headaches</strong><br>
+                <small>Worse in morning, with nausea</small>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-4 mb-3 border-start border-danger border-5 bg-dark rounded" style="box-shadow: 0 0 15px rgba(255,0,0,0.3);">
+                <strong style="font-size: 1.3rem;">Seizures</strong><br>
+                <small>New onset in adults</small>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-4 mb-3 border-start border-danger border-5 bg-dark rounded" style="box-shadow: 0 0 15px rgba(255,0,0,0.3);">
+                <strong style="font-size: 1.3rem;">Vision Problems</strong><br>
+                <small>Blurred, double vision, or loss of peripheral vision</small>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-4 mb-3 border-start border-danger border-5 bg-dark rounded" style="box-shadow: 0 0 15px rgba(255,0,0,0.3);">
+                <strong style="font-size: 1.3rem;">Nausea & Vomiting</strong><br>
+                <small>Especially in the morning</small>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-4 mb-3 border-start border-danger border-5 bg-dark rounded" style="box-shadow: 0 0 15px rgba(255,0,0,0.3);">
+                <strong style="font-size: 1.3rem;">Weakness or Numbness</strong><br>
+                <small>One side of body, face, or limbs</small>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-4 mb-3 border-start border-danger border-5 bg-dark rounded" style="box-shadow: 0 0 15px rgba(255,0,0,0.3);">
+                <strong style="font-size: 1.3rem;">Memory Loss & Confusion</strong><br>
+                <small>Personality changes, difficulty concentrating</small>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-4 mb-3 border-start border-danger border-5 bg-dark rounded" style="box-shadow: 0 0 15px rgba(255,0,0,0.3);">
+                <strong style="font-size: 1.3rem;">Balance & Coordination Issues</strong><br>
+                <small>Difficulty walking, dizziness</small>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="p-4 mb-3 border-start border-danger border-5 bg-dark rounded" style="box-shadow: 0 0 15px rgba(255,0,0,0.3);">
+                <strong style="font-size: 1.3rem;">Speech Problems</strong><br>
+                <small>Slurred speech, difficulty finding words</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

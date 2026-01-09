@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+{% load tz %}
+
+{% block title %}Prediction History - NeuroScan AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- BACK TO HOME BUTTON - TOP LEFT -->
+    <div class="mb-4">
+        <a href="{% url 'home' %}" class="btn btn-outline-primary btn-lg shadow">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Home
+        </a>
+    </div>
+
+    <h2 class="text-center mb-5 text-primary fw-bold">Prediction History</h2>
+
+    {% if preds %}
+    <div class="table-responsive shadow rounded">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Patient Name</th>
+                    <th>Final Tumor</th>
+                    <th>Confidence</th>
+                    <th>Date & Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in preds %}
+                <tr>
+                    <td><strong>#{{ p.pk }}</strong></td>
+                    <td>{{ p.patient.name|default:"N/A" }}</td>
+                    <td>
+                        {% if p.final_tumor == 'no_tumor' %}
+                            <span class="badge bg-success fs-6 px-3 py-2">NO TUMOR DETECTED</span>
+                        {% else %}
+                            <span class="badge bg-danger fs-6 px-3 py-2">
+                                {% if p.final_tumor == 'glioblastoma_tumor' %}Glioblastoma Tumor
+                                {% elif p.final_tumor == 'meningioma_tumor' %}Meningioma Tumor
+                                {% elif p.final_tumor == 'pituitary_tumor' %}Pituitary Tumor
+                                {% elif p.final_tumor == 'astrocytoma_tumor' %}Astrocytoma Tumor
+                                {% elif p.final_tumor == 'medulloblastoma_tumor' %}Medulloblastoma Tumor
+                                {% endif %}
+                            </span>
+                        {% endif %}
+                    </td>
+                    <td><strong>{{ p.final_conf|floatformat:2 }}%</strong></td>
+                    <td>{{ p.timestamp|timezone:"Asia/Kolkata"|date:"d M Y, h:i A" }}</td>
+                    <td>
+                        <a href="{% url 'result' p.pk %}" class="btn btn-sm btn-info text-white">View Result</a>
+                        <a href="{% url 'generate_pdf' p.pk %}" class="btn btn-sm btn-success">Download PDF</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <p class="lead text-muted">No predictions recorded yet.</p>
+        <a href="{% url 'upload' %}" class="btn btn-primary btn-lg">Upload First MRI Scan</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

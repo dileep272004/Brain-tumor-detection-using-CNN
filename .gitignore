@@ -1,0 +1,24 @@
+# Python & Django
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+*.log
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Uploaded images & big model
+media/
+vgg16_brain_tumor.h5
+
+# IDE files
+.vscode/
+.idea/
+
+# Windows junk
+Thumbs.db
+Desktop.ini

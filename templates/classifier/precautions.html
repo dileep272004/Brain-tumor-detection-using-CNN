@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Precautions & Follow-up - NeuroScan AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- BACK BUTTON -->
+    <div class="mb-4">
+        <a href="{% url 'home' %}" class="btn btn-outline-primary btn-lg shadow">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Home
+        </a>
+    </div>
+
+    <h1 class="text-center mb-5 text-info display-4 fw-bold" style="text-shadow: 0 0 15px #00ff66, 0 0 30px #00ff88;">
+        Precautions & Follow-up Guide for Tumors
+    </h1>
+
+    <div class="accordion" id="precautionsAccordion">
+        <!-- GLIOBLASTOMA -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-danger text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGlioblastoma">
+                    Glioblastoma Precautions
+                </button>
+            </h2>
+            <div id="collapseGlioblastoma" class="accordion-collapse collapse" data-bs-parent="#precautionsAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">• MRI every 3 months</li>
+                        <li class="list-group-item">• Genetic testing (MGMT/IDH)</li>
+                        <li class="list-group-item">• Palliative care planning</li>
+                        <li class="list-group-item">• Seizure management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENINGIOMA -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-info text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMeningioma">
+                    Meningioma Precautions
+                </button>
+            </h2>
+            <div id="collapseMeningioma" class="accordion-collapse collapse" data-bs-parent="#precautionsAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">• Regular MRI follow-up</li>
+                        <li class="list-group-item">• Monitor neurological symptoms</li>
+                        <li class="list-group-item">• Avoid head trauma</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PITUITARY TUMOR -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-warning text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePituitary">
+                    Pituitary Tumor Precautions
+                </button>
+            </h2>
+            <div id="collapsePituitary" class="accordion-collapse collapse" data-bs-parent="#precautionsAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">• Regular hormone level testing</li>
+                        <li class="list-group-item">• Visual field examination</li>
+                        <li class="list-group-item">• Endocrinology follow-up</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ASTROCYTOMA -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-secondary text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAstrocytoma">
+                    Astrocytoma Precautions
+                </button>
+            </h2>
+            <div id="collapseAstrocytoma" class="accordion-collapse collapse" data-bs-parent="#precautionsAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">• MRI every 3-6 months</li>
+                        <li class="list-group-item">• Seizure management</li>
+                        <li class="list-group-item">• Neuro-oncology follow-up</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEDULLOBLASTOMA -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-danger text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMedulloblastoma">
+                    Medulloblastoma Precautions
+                </button>
+            </h2>
+            <div id="collapseMedulloblastoma" class="accordion-collapse collapse" data-bs-parent="#precautionsAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">• Long-term neurocognitive monitoring</li>
+                        <li class="list-group-item">• Endocrine evaluation</li>
+                        <li class="list-group-item">• Physical rehabilitation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- NO TUMOR -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-success text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNoTumor">
+                    No Tumor Detected
+                </button>
+            </h2>
+            <div id="collapseNoTumor" class="accordion-collapse collapse" data-bs-parent="#precautionsAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">• Annual MRI screening</li>
+                        <li class="list-group-item">• Maintain healthy lifestyle</li>
+                        <li class="list-group-item">• Routine health check-ups</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <p class="text-muted fst-italic">Always consult a qualified doctor for personalized advice.</p>
+    </div>
+</div>
+{% endblock %}

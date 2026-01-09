@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Result - NeuroScan AI{% endblock %}
+
+{% block content %}
+<div class="text-center py-5 min-vh-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container py-5">
+        <h1 class="display-1 fw-bold text-white mb-4">
+            {% if pred.final_tumor == 'no_tumor' %}
+                NO TUMOR DETECTED
+            {% else %}
+                {% with tumor_name=pred.final_tumor|cut:"_tumor"|title %}
+                    {{ tumor_name }} TUMOR
+                {% endwith %}
+            {% endif %}
+        </h1>
+
+        <h2 class="display-4 text-warning mb-5">
+            Confidence: {{ pred.final_conf|floatformat:2 }}%
+        </h2>
+
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6">
+                <img src="/media/{{ pred.image }}" class="img-fluid rounded-4 shadow-lg border border-5 border-white" style="max-height: 550px;">
+            </div>
+        </div>
+
+        <div class="bg-white rounded-4 shadow-lg p-5 text-dark" style="max-width: 800px; margin: 0 auto;">
+            <h3 class="text-primary mb-4">Patient Details</h3>
+            <p class="lead"><strong>Name:</strong> {{ pred.patient.name }}</p>
+            <p class="lead"><strong>Age:</strong> {{ pred.patient.age }} years | <strong>Gender:</strong> {{ pred.patient.get_gender_display }}</p>
+            <p class="lead"><strong>Report Date:</strong> {{ pred.timestamp|date:"d F Y" }}</p>
+        </div>
+
+        <!-- ACTION BUTTONS - ALL CENTERED & BEAUTIFUL -->
+        <div class="mt-5">
+            <a href="{% url 'generate_pdf' pred.pk %}" class="btn btn-danger btn-lg px-5 py-3 fs-3 shadow">
+                <i class="fas fa-file-pdf mr-2"></i> Download Medical Report
+            </a>
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'treatment' %}?tumor={{ pred.final_tumor }}" class="btn btn-success btn-lg px-5 py-3 shadow">
+                <i class="fas fa-stethoscope mr-2"></i> View Treatment & Precautions
+            </a>
+        </div>
+
+        <div class="mt-4">
+            <a href="{% url 'home' %}" class="btn btn-light btn-lg px-5 py-3 shadow">
+                <i class="fas fa-home mr-2"></i> Back to Home – Scan New Patient
+            </a>
+            <a href="{% url 'upload' %}" class="btn btn-primary btn-lg px-5 py-3 ml-3 shadow">
+                <i class="fas fa-upload mr-2"></i> Upload Another MRI
+            </a>
+        </div>
+
+        <div class="mt-5 text-white">
+            <h2 class="fs-3 fw-bold">Powered by VGG16 Deep Learning Model</h2>
+            <p class="fs-4">NeuroScan AI – Hospital-Grade Brain Tumor Screening</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

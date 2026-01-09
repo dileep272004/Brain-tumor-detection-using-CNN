@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Upload MRI Scan - NeuroScan AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <!-- BACK TO HOME BUTTON - TOP LEFT (PERFECT POSITION) -->
+            <div class="mb-4">
+                <a href="{% url 'home' %}" class="btn btn-outline-primary btn-lg shadow">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Home
+                </a>
+            </div>
+
+            <!-- MAIN UPLOAD CARD -->
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-4 rounded-top-4">
+                    <h2 class="mb-0">Upload Brain MRI for Analysis</h2>
+                    <p class="lead mb-0 mt-2">Enter patient details and select MRI scan</p>
+                </div>
+                <div class="card-body p-5">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Patient Name</label>
+                            {{ patient_form.name }}
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Age</label>
+                                {{ patient_form.age }}
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Gender</label>
+                                {{ patient_form.gender }}
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">MRI Brain Scan (JPG/JPEG/PNG only)</label>
+                            {{ upload_form.image }}
+                            <small class="form-text text-muted">Maximum file size: 10 MB</small>
+                        </div>
+                        
+                        <div class="text-center mt-5">
+                            <button type="submit" class="btn btn-success btn-lg px-5 py-3 shadow">
+                                <i class="fas fa-brain mr-2"></i> Analyze MRI Scan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

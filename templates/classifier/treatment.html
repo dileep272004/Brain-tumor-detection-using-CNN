@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Treatment Options - NeuroScan AI{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- BACK BUTTON -->
+    <div class="mb-4">
+        <a href="{% url 'home' %}" class="btn btn-outline-primary btn-lg shadow">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Home
+        </a>
+    </div>
+
+    <h1 class="text-center mb-5 text-primary display-4 fw-bold">Treatment Options by Tumor Type</h1>
+
+    <div class="accordion" id="treatmentAccordion">
+        <!-- GLIOBLASTOMA -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-danger text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGlioblastoma">
+                    Glioblastoma Treatment Options
+                </button>
+            </h2>
+            <div id="collapseGlioblastoma" class="accordion-collapse collapse" data-bs-parent="#treatmentAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">Maximum safe surgical resection</li>
+                        <li class="list-group-item">Concurrent radiation + Temozolomide chemotherapy</li>
+                        <li class="list-group-item">Tumor Treating Fields (Optune device)</li>
+                        <li class="list-group-item">Bevacizumab for recurrent cases</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENINGIOMA -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-info text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMeningioma">
+                    Meningioma Treatment Options
+                </button>
+            </h2>
+            <div id="collapseMeningioma" class="accordion-collapse collapse" data-bs-parent="#treatmentAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">Surgical removal (preferred for symptomatic cases)</li>
+                        <li class="list-group-item">Stereotactic radiosurgery (Gamma Knife) if inoperable</li>
+                        <li class="list-group-item">Observation with regular monitoring (if asymptomatic)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PITUITARY TUMOR -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-warning text-dark fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePituitary">
+                    Pituitary Tumor Treatment Options
+                </button>
+            </h2>
+            <div id="collapsePituitary" class="accordion-collapse collapse" data-bs-parent="#treatmentAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">Transsphenoidal surgery</li>
+                        <li class="list-group-item">Medical therapy (Cabergoline/Bromocriptine for prolactinoma)</li>
+                        <li class="list-group-item">Radiation therapy if needed</li>
+                        <li class="list-group-item">Hormone replacement therapy</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ASTROCYTOMA -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-secondary text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAstrocytoma">
+                    Astrocytoma Treatment Options
+                </button>
+            </h2>
+            <div id="collapseAstrocytoma" class="accordion-collapse collapse" data-bs-parent="#treatmentAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">Surgical resection</li>
+                        <li class="list-group-item">Radiation therapy</li>
+                        <li class="list-group-item">Chemotherapy (PCV or Temozolomide)</li>
+                        <li class="list-group-item">Targeted therapy based on molecular markers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEDULLOBLASTOMA -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-danger text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMedulloblastoma">
+                    Medulloblastoma Treatment Options
+                </button>
+            </h2>
+            <div id="collapseMedulloblastoma" class="accordion-collapse collapse" data-bs-parent="#treatmentAccordion">
+                <div class="accordion-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">Maximal safe surgical resection</li>
+                        <li class="list-group-item">Craniospinal radiation therapy</li>
+                        <li class="list-group-item">Multi-agent chemotherapy</li>
+                        <li class="list-group-item">Stem cell transplant in high-risk cases</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- NO TUMOR -->
+        <div class="accordion-item mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed bg-success text-white fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNoTumor">
+                    No Tumor Detected
+                </button>
+            </h2>
+            <div id="collapseNoTumor" class="accordion-collapse collapse" data-bs-parent="#treatmentAccordion">
+                <div class="accordion-body">
+                    <p class="lead text-center">No treatment required. Patient is healthy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-5">
+        <p class="text-muted fst-italic">Always consult a qualified neuro-oncologist for personalized treatment plan.</p>
+    </div>
+</div>
+{% endblock %}
